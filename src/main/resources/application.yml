@@ -1,0 +1,40 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: resume-scorer
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  datasource:
+    url: jdbc:h2:mem:resume;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema-h2.sql
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+# 业务配置（绑定到 ResumeProperties）
+resume:
+  max-text-length: 20000        # 简历正文最大长度，防止超长文本把 prompt 撑爆
+  analysis:
+    max-attempts: 3             # LLM 调用最大尝试次数
+    backoff-ms: 500             # 重试退避基数（第 n 次等 n * backoff）
+
+# LLM 配置：默认 mock（不填 Key 也能跑通）
+llm:
+  provider: mock                # mock | openai
+  base-url: https://api.deepseek.com
+  api-key: ${LLM_API_KEY:}
+  model: deepseek-chat
+  timeout-seconds: 30
