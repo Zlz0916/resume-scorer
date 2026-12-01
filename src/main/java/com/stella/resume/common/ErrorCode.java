@@ -3,9 +3,7 @@ package com.stella.resume.common;
 import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
-/**
- * 业务错误码。
- */
+/** 业务错误码。 */
 @Getter
 public enum ErrorCode {
 

@@ -6,9 +6,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.InputStream;
 
-/**
- * PDF 解析（Apache PDFBox）。
- */
+/** PDF 解析（Apache PDFBox）。 */
 @Component
 public class PdfDocumentParser implements DocumentParser {
 

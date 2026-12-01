@@ -7,12 +7,7 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * 简历实体，对应表 t_resume。
- *
- * <p>status 用字符串而不是枚举：数据库里直接能看懂，
- * 也避免了枚举与数据库映射的额外配置（这个项目不需要那么重）。
- */
+/** 简历实体，对应表 t_resume。 */
 @Data
 @TableName("t_resume")
 public class ResumeEntity {

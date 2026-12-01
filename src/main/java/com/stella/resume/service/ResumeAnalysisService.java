@@ -16,14 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
-/**
- * 异步分析：调 LLM → 解析 → 落库，失败自动重试。
- *
- * <p><b>为什么单独抽一个 Service？</b>
- * {@code @Async} 靠 Spring 代理生效，同一个类里自己调自己（this.analyzeAsync）
- * 是不走代理的，等于白加注解。放到另一个 Bean 里由外部调用，才是异步的。
- * 这是 {@code @Async} 最经典的坑。
- */
+/** 异步分析：调 LLM → 解析 → 落库，失败自动重试。 */
 @Slf4j
 @Service
 @RequiredArgsConstructor

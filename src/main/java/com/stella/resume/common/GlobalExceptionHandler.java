@@ -12,9 +12,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.stream.Collectors;
 
-/**
- * 全局异常处理。
- */
+/** 全局异常处理。 */
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -47,10 +45,7 @@ public class GlobalExceptionHandler {
                 .body(Result.fail(ErrorCode.FILE_EMPTY, "请求体不是合法的 JSON"));
     }
 
-    /**
-     * Content-Type 不对（比如用 application/json 调上传接口）。
-     * 这是客户端用错了协议，必须回 415，不能算服务端 500。
-     */
+    /** Content-Type 不对（比如用 application/json 调上传接口）。 */
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     public ResponseEntity<Result<Void>> handleUnsupportedMediaType(HttpMediaTypeNotSupportedException e) {
         return ResponseEntity.status(ErrorCode.UNSUPPORTED_MEDIA_TYPE.getHttpStatus())
@@ -58,10 +53,7 @@ public class GlobalExceptionHandler {
                         ErrorCode.UNSUPPORTED_MEDIA_TYPE.getMessage()));
     }
 
-    /**
-     * 访问了不存在的路径。Spring Boot 3.2+ 会抛 NoResourceFoundException，
-     * 不单独处理的话会被兜底成 500，日志里全是噪音。
-     */
+    /** 访问了不存在的路径。Spring Boot 3.2+ 会抛 NoResourceFoundException， */
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<Result<Void>> handleNoResource(NoResourceFoundException e) {
         return ResponseEntity.status(ErrorCode.NOT_FOUND.getHttpStatus())

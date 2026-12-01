@@ -3,9 +3,7 @@ package com.stella.resume.config;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-/**
- * LLM 配置，对应 application.yml 里的 {@code llm.*}。
- */
+/** LLM 配置，对应 application.yml 里的 {@code llm.*}。 */
 @Data
 @ConfigurationProperties(prefix = "llm")
 public class LlmProperties {

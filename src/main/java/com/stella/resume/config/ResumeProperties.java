@@ -3,9 +3,7 @@ package com.stella.resume.config;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-/**
- * 业务配置，对应 application.yml 里的 {@code resume.*}。
- */
+/** 业务配置，对应 application.yml 里的 {@code resume.*}。 */
 @Data
 @ConfigurationProperties(prefix = "resume")
 public class ResumeProperties {

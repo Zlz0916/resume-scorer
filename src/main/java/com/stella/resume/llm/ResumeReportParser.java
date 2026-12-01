@@ -12,18 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * 把大模型返回的文本解析成 {@link ResumeReport}。
- *
- * <p>为什么需要单独一层？因为大模型的输出<b>不可信</b>：
- * <ul>
- *   <li>可能带 markdown 代码块 ```` ```json ````；</li>
- *   <li>可能在 JSON 前面加一句"好的，以下是分析结果："；</li>
- *   <li>可能字段名对、但类型不对（score 写成字符串）。</li>
- * </ul>
- * 所以这里做三件事：截取 JSON 片段 → 宽松解析 → 字段缺失时给默认值。
- * 解析失败就抛业务异常，交给上层重试。
- */
+/** 把大模型返回的文本解析成 {@link ResumeReport}。 */
 @Component
 @RequiredArgsConstructor
 public class ResumeReportParser {
@@ -65,9 +54,7 @@ public class ResumeReportParser {
         }
     }
 
-    /**
-     * 从可能夹带说明文字的返回里，抠出第一个 { 到最后一个 } 之间的内容。
-     */
+    /** 从可能夹带说明文字的返回里，抠出第一个 { 到最后一个 } 之间的内容。 */
     private String extractJson(String raw) {
         int start = raw.indexOf('{');
         int end = raw.lastIndexOf('}');

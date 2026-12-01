@@ -9,12 +9,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.InputStream;
 
-/**
- * DOCX 解析（Apache POI）。
- *
- * <p>要点：简历里的教育经历、技能列表经常放在<b>表格</b>里，
- * 只读段落会漏掉一大半内容，所以表格也要遍历。
- */
+/** DOCX 解析（Apache POI）。 */
 @Component
 public class DocxDocumentParser implements DocumentParser {
 

@@ -10,9 +10,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * 解析器工厂：按文件扩展名选择具体的解析实现。
- */
+/** 解析器工厂：按文件扩展名选择具体的解析实现。 */
 @Component
 public class DocumentParserFactory {
 
@@ -26,10 +24,7 @@ public class DocumentParserFactory {
         parsers.putIfAbsent("md", parsers.get("txt"));
     }
 
-    /**
-     * @param fileName 原始文件名，用来取扩展名
-     * @param bytes    文件内容
-     */
+    
     public String parse(String fileName, byte[] bytes) {
         String extension = extensionOf(fileName);
         DocumentParser parser = parsers.get(extension);

@@ -15,13 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * OpenAI 兼容协议的客户端（DeepSeek、通义、Moonshot 都走这个协议）。
- *
- * <p>为什么不用 Spring AI？为了让你看清「调大模型」到底发生了什么：
- * 就是一次带 Bearer Token 的 POST，请求体是 messages 数组，
- * 响应里取 {@code choices[0].message.content}。理解了这一层，换任何厂商都不慌。
- */
+/** OpenAI 兼容协议的客户端（DeepSeek、通义、Moonshot 都走这个协议）。 */
 public class OpenAiCompatibleLlmClient implements LlmClient {
 
     private final LlmProperties properties;

@@ -3,9 +3,7 @@ package com.stella.resume.common;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-/**
- * 统一返回结构。
- */
+/** 统一返回结构。 */
 @Data
 @AllArgsConstructor
 public class Result<T> {

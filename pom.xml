@@ -15,7 +15,7 @@
     <artifactId>resume-scorer</artifactId>
     <version>1.0.0</version>
     <name>resume-scorer</name>
-    <description>简历智能评分服务 - 实习生简历项目</description>
+    <description>简历智能评分服务</description>
 
     <properties>
         <java.version>17</java.version>

@@ -23,11 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * 简历的增删查：上传解析、查询、删除。
- *
- * <p>真正耗时的 AI 评分不在这里，在 {@link ResumeAnalysisService} 里异步执行。
- */
+/** 简历的增删查：上传解析、查询、删除。 */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -41,13 +37,7 @@ public class ResumeService {
     private final ResumeAnalysisService analysisService;
     private final ObjectMapper objectMapper;
 
-    /**
-     * 上传简历：同步解析文本 → 落库 → 异步触发 AI 评分 → 立刻返回。
-     *
-     * <p><b>注意这里没有加 @Transactional，这是故意的</b>：
-     * 如果加了事务，异步线程可能在事务提交前就去查这条记录，查不到（经典坑）。
-     * 单条 insert 本身就是原子的，不需要事务包裹。
-     */
+    /** 上传简历：同步解析文本 → 落库 → 异步触发 AI 评分 → 立刻返回。 */
     public SubmitResponse submit(MultipartFile file) {
         validate(file);
 

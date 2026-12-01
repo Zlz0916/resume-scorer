@@ -9,16 +9,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Mock 大模型：不联网、不花钱，本地就能跑通全流程。
- *
- * <p>它的输出<b>不是随机数</b>，而是根据简历正文做了几个简单统计：
- * 技术关键词命中数、项目/实习关键词数、量化结果数、文本长度。
- * 所以同一份简历每次得分一样，方便演示和写测试。
- *
- * <p>面试价值：这体现了「把外部依赖抽象成接口」的工程能力——
- * 开发阶段用 Mock 跑通链路，上线前把 provider 切到 openai 即可。
- */
+/** Mock 大模型：不联网、不花钱，本地就能跑通全流程。 */
 @Slf4j
 public class MockLlmClient implements LlmClient {
 

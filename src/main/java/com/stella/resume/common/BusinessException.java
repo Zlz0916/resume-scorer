@@ -2,9 +2,7 @@ package com.stella.resume.common;
 
 import lombok.Getter;
 
-/**
- * 业务异常：区分「可预期的失败」和「程序 bug」。
- */
+/** 业务异常：区分「可预期的失败」和「程序 bug」。 */
 @Getter
 public class BusinessException extends RuntimeException {
 

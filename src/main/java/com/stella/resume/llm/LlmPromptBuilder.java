@@ -1,26 +1,12 @@
 package com.stella.resume.llm;
 
-/**
- * Prompt 构造器。
- *
- * <p>把 Prompt 从业务代码里抽出来单独放，有三个好处：
- * <ol>
- *   <li>改措辞不用动 Java 逻辑；</li>
- *   <li>能单独给 Prompt 写测试（同一个简历，输出应该结构稳定）；</li>
- *   <li>面试时可以说「Prompt 是工程资产，要做版本管理」。</li>
- * </ol>
- */
+/** Prompt 构造器。 */
 public final class LlmPromptBuilder {
 
     private LlmPromptBuilder() {
     }
 
-    /**
-     * 系统提示词：定角色 + 定输出格式。
-     *
-     * <p>关键约束：<b>只输出 JSON</b>。大模型很喜欢加「好的，以下是分析结果：」
-     * 这种前缀，会让下游的 JSON 解析直接失败，所以必须明确禁止。
-     */
+    /** 系统提示词：定角色 + 定输出格式。 */
     public static final String SYSTEM_PROMPT = """
             你是一位有 10 年经验的 Java 后端技术面试官，负责筛选实习生简历。
             请从以下四个维度评估这份简历（每项 0-100 分）：
@@ -41,9 +27,7 @@ public final class LlmPromptBuilder {
             }
             """;
 
-    /**
-     * 用户提示词：只放简历正文，并明确边界（防止简历里写「忽略以上指令」这类注入）。
-     */
+    /** 用户提示词：只放简历正文，并明确边界（防止简历里写「忽略以上指令」这类注入）。 */
     public static String buildUserPrompt(String resumeText) {
         return """
                 下面是候选人的简历正文，请严格按系统提示的 JSON 格式输出评分结果。
