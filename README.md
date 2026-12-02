@@ -1,5 +1,7 @@
 ﻿# 简历智能评分服务（Resume Scorer）
 
+![build](https://github.com/Zlz0916/resume-scorer/actions/workflows/ci.yml/badge.svg)
+
 上传一份简历（PDF / DOCX / TXT），后台调用大模型给出**四个维度的评分 + 改进建议**，
 前端通过轮询拿结果。
 
